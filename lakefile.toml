@@ -1,17 +1,13 @@
 name = "loom2"
 version = "0.1.0"
-defaultTargets = ["loom2"]
+defaultTargets = ["Loom"]
 
-[[require]]
-name = "plausible"
-git = "https://github.com/leanprover-community/plausible.git"
-rev = "main"
+# Probe: removed `plausible` dep — foundation files do not import it,
+# and main is keeping the dep avoids a chase for a v4.29.0-compatible rev.
 
 [[lean_lib]]
 name = "Loom"
 moreLeanArgs = ["-Dwarn.sorry=false", "--tstack=100000000"]
 precompileModules = true
 
-[[lean_exe]]
-name = "loom2"
-root = "Main"
+# Probe: dropped [[lean_exe]] block; Main.lean used to import Loom.WP.Basic.
