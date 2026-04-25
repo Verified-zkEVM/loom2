@@ -7,7 +7,7 @@ defaultTargets = ["Loom"]
 
 [[lean_lib]]
 name = "Loom"
-moreLeanArgs = ["-Dwarn.sorry=false", "-j1", "--tstack=100000000"]
+moreLeanArgs = ["-Dwarn.sorry=false", "-j1"]
 precompileModules = true
 
 # Probe: dropped [[lean_exe]] block; Main.lean used to import Loom.WP.Basic.
