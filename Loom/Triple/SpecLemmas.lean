@@ -27,10 +27,8 @@ import Init.Data.Nat.Mod
 import Init.Data.Slice.Lemmas
 import Init.Omega
 public import Init.Data.String.Defs
-public import Init.Data.String.Iterate
 import Init.Data.String.Lemmas.Splits
 import Init.Data.String.Termination
-import Init.Data.String.Lemmas.Iterate
 
 set_option linter.missingDocs true
 
