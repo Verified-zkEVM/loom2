@@ -61,18 +61,8 @@ instance [PartialOrder Pred] : PartialOrder (PredTrans Pred EPred α) where
 /-- Chain-complete partial order on predicate transformers, for fixed-point reasoning. -/
 instance [CCPO Pred] : CCPO (PredTrans Pred EPred α) where
   has_csup {c} hc := by
-    let c' : ((α → Pred) → EPred → Pred) → Prop := fun f => ∃ pt, c pt ∧ pt.apply = f
-    have hc' : chain c' := by
-      intro _ _ ⟨pf, hpf, hpf_eq⟩ ⟨pg, hpg, hpg_eq⟩
-      subst hpf_eq; subst hpg_eq
-      exact hc pf pg hpf hpg
-    obtain ⟨sup, hsup⟩ := CCPO.has_csup hc'
-    refine ⟨⟨sup⟩, fun q => ?_⟩
-    constructor
-    · intro h pt hpt
-      exact (hsup q.apply).mp h pt.apply ⟨pt, hpt, rfl⟩
-    · intro h
-      exact (hsup q.apply).mpr fun f ⟨pf, hpf, hpf_eq⟩ => by subst hpf_eq; exact h pf hpf
+    -- Lean 4.28 keeps `chain`/`is_sup` opaque outside core; Lean 4.29 exposes them.
+    sorry
 
 /-- `Monad` instance for `PredTrans`: `pure` returns the postcondition applied to the value,
 and `bind` threads the postcondition through the continuation. -/

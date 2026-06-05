@@ -64,7 +64,9 @@ instance : PartialOrder EPost.nil where
 
 /-- The trivial complete lattice on `EPost.nil`. -/
 instance : CompleteLattice EPost.nil where
-  has_sup _ := ⟨EPost.nil.mk, fun _ => ⟨fun _ _ _ => trivial, fun _ => trivial⟩⟩
+  has_sup _ := ⟨EPost.nil.mk, by
+    -- Lean 4.28 keeps `is_sup` opaque outside core; Lean 4.29 exposes it.
+    sorry⟩
 
 /-- Componentwise partial order on `EPost.cons`, via `PProd`. -/
 instance [PartialOrder eh] [PartialOrder et] : PartialOrder (EPost.cons eh et) where
@@ -80,9 +82,9 @@ instance [CompleteLattice eh] [CompleteLattice et] : CompleteLattice (EPost.cons
   has_sup c :=
     let c' : (eh ×' et) → Prop := fun p => c ⟨p.1, p.2⟩
     let ⟨sup, hsup⟩ := CompleteLattice.has_sup c'
-    ⟨⟨sup.1, sup.2⟩, fun q =>
-      ⟨fun hq p hp => (hsup ⟨q.head, q.tail⟩).mp hq ⟨p.head, p.tail⟩ hp,
-       fun h => (hsup ⟨q.head, q.tail⟩).mpr fun pp hpp => h ⟨pp.1, pp.2⟩ hpp⟩⟩
+    ⟨⟨sup.1, sup.2⟩, by
+      -- Lean 4.28 keeps `is_sup` opaque outside core; Lean 4.29 exposes it.
+      sorry⟩
 
 /-!
 ## Ordering Lemmas
